@@ -19,6 +19,8 @@
  */
 
 @theme inline {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Italiana", serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -59,29 +61,39 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-champagne: var(--champagne);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.25rem;
+  --background: oklch(0.105 0.012 285);
+  --foreground: oklch(0.95 0.02 88);
+  --card: oklch(0.145 0.015 285);
+  --card-foreground: oklch(0.95 0.02 88);
+  --popover: oklch(0.145 0.015 285);
+  --popover-foreground: oklch(0.95 0.02 88);
+  --primary: oklch(0.78 0.105 84);
+  --primary-foreground: oklch(0.12 0.01 285);
+  --secondary: oklch(0.185 0.02 286);
+  --secondary-foreground: oklch(0.95 0.02 88);
+  --muted: oklch(0.19 0.015 285);
+  --muted-foreground: oklch(0.68 0.02 82);
+  --accent: oklch(0.55 0.24 300);
+  --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.36 0.025 84 / 45%);
+  --input: oklch(0.32 0.02 285);
+  --ring: oklch(0.78 0.105 84);
+  --gold: oklch(0.78 0.105 84);
+  --champagne: oklch(0.9 0.055 87);
+  --violet: oklch(0.58 0.25 300);
+  --success: oklch(0.67 0.16 151);
+  --success-foreground: oklch(0.99 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,5 +152,40 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    overflow-x: hidden;
   }
+
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+
+  button, a, input, textarea, select { outline-offset: 3px; }
+
+  img { object-fit: cover; }
 }
+
+@utility font-display { font-family: var(--font-display); }
+
+@utility section-kicker {
+  margin-bottom: 1rem;
+  color: var(--primary);
+  font-size: 0.66rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6vw, 5.8rem);
+  line-height: 0.98;
+  & em { color: var(--primary); font-weight: 400; }
+}
+
+@utility page-shell { padding-top: 9rem; padding-bottom: 8rem; min-height: 75vh; }
+
+.hero-overlay { background: linear-gradient(90deg, oklch(0.08 0.01 285 / 96%) 0%, oklch(0.08 0.01 285 / 70%) 45%, oklch(0.08 0.01 285 / 14%) 100%), linear-gradient(0deg, var(--background) 0%, transparent 34%); }
+.confetti-particle { position: fixed; z-index: 100; width: 8px; height: 12px; pointer-events: none; }
+
+@media (max-width: 768px) { .hero-overlay { background: linear-gradient(0deg, oklch(0.08 0.01 285 / 98%) 0%, oklch(0.08 0.01 285 / 50%) 70%, oklch(0.08 0.01 285 / 30%) 100%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
