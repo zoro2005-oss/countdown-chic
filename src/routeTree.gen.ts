@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogueRouteImport } from './routes/catalogue'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PacksRouteImport } from './routes/packs'
+import { Route as PaiementRouteImport } from './routes/paiement'
+import { Route as PanierRouteImport } from './routes/panier'
 import { Route as ProduitProductIdRouteImport } from './routes/produit.$productId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,9 +27,24 @@ const CatalogueRoute = CatalogueRouteImport.update({
   path: '/catalogue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PacksRoute = PacksRouteImport.update({
   id: '/packs',
   path: '/packs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaiementRoute = PaiementRouteImport.update({
+  id: '/paiement',
+  path: '/paiement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanierRoute = PanierRouteImport.update({
+  id: '/panier',
+  path: '/panier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProduitProductIdRoute = ProduitProductIdRouteImport.update({
@@ -38,34 +56,68 @@ const ProduitProductIdRoute = ProduitProductIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/catalogue': typeof CatalogueRoute
+  '/contact': typeof ContactRoute
   '/packs': typeof PacksRoute
+  '/paiement': typeof PaiementRoute
+  '/panier': typeof PanierRoute
   '/produit/$productId': typeof ProduitProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/catalogue': typeof CatalogueRoute
+  '/contact': typeof ContactRoute
   '/packs': typeof PacksRoute
+  '/paiement': typeof PaiementRoute
+  '/panier': typeof PanierRoute
   '/produit/$productId': typeof ProduitProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/catalogue': typeof CatalogueRoute
+  '/contact': typeof ContactRoute
   '/packs': typeof PacksRoute
+  '/paiement': typeof PaiementRoute
+  '/panier': typeof PanierRoute
   '/produit/$productId': typeof ProduitProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/catalogue' | '/packs' | '/produit/$productId'
+  fullPaths:
+    | '/'
+    | '/catalogue'
+    | '/contact'
+    | '/packs'
+    | '/paiement'
+    | '/panier'
+    | '/produit/$productId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/catalogue' | '/packs' | '/produit/$productId'
-  id: '__root__' | '/' | '/catalogue' | '/packs' | '/produit/$productId'
+  to:
+    | '/'
+    | '/catalogue'
+    | '/contact'
+    | '/packs'
+    | '/paiement'
+    | '/panier'
+    | '/produit/$productId'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogue'
+    | '/contact'
+    | '/packs'
+    | '/paiement'
+    | '/panier'
+    | '/produit/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CatalogueRoute: typeof CatalogueRoute
+  ContactRoute: typeof ContactRoute
   PacksRoute: typeof PacksRoute
+  PaiementRoute: typeof PaiementRoute
+  PanierRoute: typeof PanierRoute
   ProduitProductIdRoute: typeof ProduitProductIdRoute
 }
 
@@ -85,11 +137,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packs': {
       id: '/packs'
       path: '/packs'
       fullPath: '/packs'
       preLoaderRoute: typeof PacksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paiement': {
+      id: '/paiement'
+      path: '/paiement'
+      fullPath: '/paiement'
+      preLoaderRoute: typeof PaiementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panier': {
+      id: '/panier'
+      path: '/panier'
+      fullPath: '/panier'
+      preLoaderRoute: typeof PanierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produit/$productId': {
@@ -105,7 +178,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CatalogueRoute: CatalogueRoute,
+  ContactRoute: ContactRoute,
   PacksRoute: PacksRoute,
+  PaiementRoute: PaiementRoute,
+  PanierRoute: PanierRoute,
   ProduitProductIdRoute: ProduitProductIdRoute,
 }
 export const routeTree = rootRouteImport
