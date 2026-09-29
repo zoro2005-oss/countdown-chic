@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from "react";
 import { ArrowRight, BadgeCheck, Clock3, RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -35,7 +35,7 @@ function Countdown() {
 function HomePage() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    let cleanup = () => undefined;
+    let cleanup: () => void = () => {};
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
       if (!root.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -44,7 +44,7 @@ function HomePage() {
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => gsap.from(element, { y: 42, opacity: 0, duration: 0.9, scrollTrigger: { trigger: element, start: "top 88%" } }));
         gsap.from(".product-card", { y: 55, opacity: 0, stagger: 0.1, scrollTrigger: { trigger: ".product-grid", start: "top 80%" } });
       }, root);
-      cleanup = () => context.revert();
+      cleanup = () => { context.revert(); };
     });
     return () => cleanup();
   }, []);
@@ -66,7 +66,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-card px-5 py-6 md:px-8"><div className="mx-auto grid max-w-[1440px] gap-5 sm:grid-cols-3">{[[Truck, "Livraison rapide", "Cotonou & environs"], [ShieldCheck, "Paiement démo", "Aucun débit réel"], [RotateCcw, "Satisfait ou remboursé", "Conditions transparentes"]].map(([Icon, title, text]) => <div key={String(title)} className="flex items-center gap-4"><Icon className="text-primary" /><div><p className="text-sm font-medium">{String(title)}</p><p className="text-xs text-muted-foreground">{String(text)}</p></div></div>)}</div></section>
+      <section className="border-y border-border bg-card px-5 py-6 md:px-8"><div className="mx-auto grid max-w-[1440px] gap-5 sm:grid-cols-3">{([{ icon: Truck, title: "Livraison rapide", text: "Cotonou & environs" }, { icon: ShieldCheck, title: "Paiement démo", text: "Aucun débit réel" }, { icon: RotateCcw, title: "Satisfait ou remboursé", text: "Conditions transparentes" }] as { icon: ComponentType<{ className?: string }>; title: string; text: string }[]).map(({ icon: Icon, title, text }) => <div key={title} className="flex items-center gap-4"><Icon className="text-primary" /><div><p className="text-sm font-medium">{title}</p><p className="text-xs text-muted-foreground">{text}</p></div></div>)}</div></section>
 
       <section className="px-5 py-24 md:px-8 lg:py-32"><div className="mx-auto max-w-[1440px]"><div data-reveal className="mb-12 flex items-end justify-between gap-4"><div><p className="section-kicker">La sélection R31</p><h2 className="section-title">Les essentiels<br /><em>du grand soir</em></h2></div><Button asChild variant="link" className="hidden sm:inline-flex"><Link to="/catalogue">Tout voir <ArrowRight /></Link></Button></div><div className="product-grid grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">{products.filter((product) => product.featured).concat(products.slice(10, 11)).map((product) => <ProductCard key={product.id} product={product} />)}</div></div></section>
 

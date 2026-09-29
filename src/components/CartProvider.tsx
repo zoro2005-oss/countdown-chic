@@ -24,7 +24,7 @@ function celebrate(origin?: { x: number; y: number }) {
     for (let index = 0; index < 18; index += 1) {
       const particle = document.createElement("span");
       particle.className = "confetti-particle";
-      particle.style.background = colors[index % colors.length];
+      particle.style.background = colors[index % colors.length] ?? "var(--gold)";
       document.body.appendChild(particle);
       gsap.set(particle, { x: origin?.x ?? window.innerWidth / 2, y: origin?.y ?? window.innerHeight / 2 });
       gsap.to(particle, { x: `+=${(Math.random() - 0.5) * 220}`, y: `+=${Math.random() * 160 - 100}`, rotation: Math.random() * 720, opacity: 0, duration: 0.8 + Math.random() * 0.5, ease: "power2.out", onComplete: () => particle.remove() });
